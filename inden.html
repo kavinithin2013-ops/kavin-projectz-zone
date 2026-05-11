@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kavin.Projectz.Zone</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   THEME
+========================= */
+
+:root{
+--bg:#000000;
+--text:#ffffff;
+--glass:rgba(255,255,255,0.06);
+--card:rgba(255,255,255,0.06);
+--input:rgba(255,255,255,0.08);
+--border:rgba(255,255,255,0.08);
+}
+
+body.light{
+--bg:#ffffff;
+--text:#000000;
+--glass:rgba(0,0,0,0.05);
+--card:rgba(0,0,0,0.04);
+--input:rgba(0,0,0,0.06);
+--border:rgba(0,0,0,0.08);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+transition:.4s;
+}
+
+/* =========================
+   BACKGROUND
+========================= */
+
+.bg{
+position:fixed;
+inset:0;
+background:var(--bg);
+z-index:-2;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+nav{
+position:fixed;
+top:18px;
+left:50%;
+transform:translateX(-50%);
+
+width:92%;
+max-width:1400px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:18px 24px;
+
+background:var(--glass);
+backdrop-filter:blur(20px);
+
+border:1px solid var(--border);
+border-radius:28px;
+
+z-index:1000;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo-box{
+display:flex;
+flex-direction:column;
+}
+
+.logo-main{
+font-size:24px;
+font-weight:700;
+
+background:
+linear-gradient(
+45deg,
+#ff0000,
+#b026ff
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.logo-sub{
+margin-top:5px;
+
+font-size:11px;
+
+padding:4px 10px;
+
+border-radius:20px;
+
+background:var(--glass);
+
+border:1px solid var(--border);
+
+width:max-content;
+}
+
+/* =========================
+   NAV LINKS
+========================= */
+
+.nav-center{
+display:flex;
+gap:25px;
+}
+
+.nav-center a{
+text-decoration:none;
+color:var(--text);
+}
+
+/* =========================
+   RIGHT SIDE
+========================= */
+
+.nav-right{
+display:flex;
+align-items:center;
+gap:12px;
+flex-wrap:wrap;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.btn{
+padding:12px 18px;
+
+border:none;
+border-radius:18px;
+
+background:
+linear-gradient(
+45deg,
+#ff0000,
+#b026ff
+);
+
+color:white;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-3px);
+}
+
+/* =========================
+   YOUTUBE BUTTON
+========================= */
+
+.yt-btn{
+display:flex;
+align-items:center;
+gap:10px;
+
+padding:10px 16px;
+
+border-radius:20px;
+
+background:rgba(255,255,255,0.08);
+
+backdrop-filter:blur(20px);
+
+border:1px solid rgba(255,255,255,0.08);
+
+text-decoration:none;
+color:white;
+
+transition:.3s;
+}
+
+.yt-btn:hover{
+transform:translateY(-3px) scale(1.03);
+}
+
+.yt-btn img{
+width:28px;
+height:28px;
+border-radius:50%;
+}
+
+body.light .yt-btn{
+color:black;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+min-height:100vh;
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+
+text-align:center;
+
+padding:120px 20px 50px;
+}
+
+.hero h1{
+font-size:85px;
+font-weight:700;
+
+background:
+linear-gradient(
+45deg,
+#ff0000,
+#b026ff,
+#ff4444
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.hero p{
+margin-top:18px;
+font-size:24px;
+}
+
+/* =========================
+   SECTION
+========================= */
+
+.section{
+padding:80px 30px;
+}
+
+.title{
+text-align:center;
+font-size:50px;
+margin-bottom:50px;
+
+background:
+linear-gradient(
+45deg,
+#ff0000,
+#b026ff
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.searchbox{
+max-width:900px;
+margin:auto;
+margin-bottom:50px;
+}
+
+.searchbox input{
+width:100%;
+padding:16px;
+
+border:none;
+outline:none;
+
+border-radius:20px;
+
+background:var(--input);
+
+color:var(--text);
+
+border:1px solid var(--border);
+}
+
+/* =========================
+   PROJECT GRID
+========================= */
+
+.projects{
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(320px,1fr));
+
+gap:30px;
+}
+
+/* =========================
+   CARD
+========================= */
+
+.card{
+padding:28px;
+
+background:var(--card);
+
+border-radius:28px;
+
+border:1px solid var(--border);
+
+backdrop-filter:blur(20px);
+
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card h2{
+margin-bottom:15px;
+
+background:
+linear-gradient(
+45deg,
+#ff0000,
+#b026ff
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.card p{
+margin-bottom:25px;
+line-height:1.8;
+}
+
+/* =========================
+   BUTTON GROUP
+========================= */
+
+.card-buttons{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+padding:40px;
+text-align:center;
+opacity:.7;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:950px){
+
+nav{
+flex-direction:column;
+gap:20px;
+}
+
+.hero h1{
+font-size:48px;
+}
+
+.title{
+font-size:36px;
+}
+
+.nav-right{
+justify-content:center;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav>
+
+<div class="logo-box">
+
+<div class="logo-main">
+Kavin.Projectz.Zone
+</div>
+
+<div class="logo-sub">
+Official Project Hub
+</div>
+
+</div>
+
+<div class="nav-center">
+
+<a href="#">Home</a>
+<a href="#projects">Projects</a>
+
+</div>
+
+<div class="nav-right">
+
+<a
+href="https://www.youtube.com/@kavin_projectz_zone"
+target="_blank"
+class="yt-btn">
+
+<img
+src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png">
+
+<span>
+Kavin Projectz Zone
+</span>
+
+</a>
+
+<button class="btn"
+onclick="toggleTheme()">
+🌓 Theme
+</button>
+
+<button class="btn"
+onclick="openUploadTab()">
+Upload
+</button>
+
+</div>
+
+</nav>
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+<h1>
+Kavin.Projectz.Zone
+</h1>
+
+<p>
+Arduino • ESP32 • IoT • Tech Projects
+</p>
+
+<button class="btn"
+onclick="scrollProjects()">
+Explore Projects
+</button>
+
+</section>
+
+<!-- =========================
+     PROJECTS
+========================= -->
+
+<section class="section"
+id="projects">
+
+<h1 class="title">
+Latest Projects
+</h1>
+
+<div class="searchbox">
+
+<input
+type="text"
+id="search"
+placeholder="Search Projects..."
+onkeyup="searchProjects()">
+
+</div>
+
+<div class="projects"
+id="container">
+
+</div>
+
+</section>
+
+<footer>
+Kavin.Projectz.Zone © 2026
+</footer>
+
+<script>
+
+/* =========================
+   SCROLL
+========================= */
+
+function scrollProjects(){
+
+document
+.getElementById("projects")
+.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+/* =========================
+   THEME
+========================= */
+
+function toggleTheme(){
+
+document.body
+.classList
+.toggle("light");
+
+localStorage.setItem(
+"theme",
+document.body.classList.contains("light")
+? "light"
+: "dark"
+);
+
+}
+
+if(localStorage.getItem("theme")==="light"){
+
+document.body
+.classList
+.add("light");
+
+}
+
+/* =========================
+   OPEN UPLOAD TAB
+========================= */
+
+function openUploadTab(){
+
+let uploadWindow =
+window.open("");
+
+uploadWindow.document.write(`
+
+<html>
+
+<head>
+
+<title>Upload Project</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+background:black;
+color:white;
+font-family:Poppins;
+padding:40px;
+}
+
+.box{
+max-width:900px;
+margin:auto;
+
+background:rgba(255,255,255,0.06);
+
+padding:35px;
+
+border-radius:30px;
+
+border:1px solid rgba(255,255,255,0.08);
+
+backdrop-filter:blur(20px);
+}
+
+h1{
+text-align:center;
+margin-bottom:30px;
+
+background:
+linear-gradient(
+45deg,
+#ff0000,
+#b026ff
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+input,
+textarea{
+width:100%;
+
+padding:16px;
+
+margin-bottom:18px;
+
+border:none;
+outline:none;
+
+border-radius:18px;
+
+background:#111;
+color:white;
+
+font-family:Poppins;
+}
+
+textarea{
+resize:vertical;
+}
+
+#components{
+height:180px;
+}
+
+#code{
+height:450px;
+font-family:monospace;
+}
+
+button{
+width:100%;
+
+padding:16px;
+
+border:none;
+border-radius:18px;
+
+background:
+linear-gradient(
+45deg,
+#ff0000,
+#b026ff
+);
+
+color:white;
+
+font-size:16px;
+font-weight:600;
+
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>
+Upload Project
+</h1>
+
+<input
+id="username"
+placeholder="Username">
+
+<input
+id="password"
+type="password"
+placeholder="Password">
+
+<div id="projectFields"
+style="display:none;">
+
+<input
+id="projectName"
+placeholder="Project Name">
+
+<textarea
+id="components"
+placeholder="Components (15-20 lines supported)"></textarea>
+
+<textarea
+id="code"
+placeholder="Paste Large Code (1000+ lines supported)"></textarea>
+
+<button onclick="uploadProject()">
+UPLOAD PROJECT
+</button>
+
+</div>
+
+<button
+id="loginBtn"
+onclick="verifyLogin()">
+LOGIN
+</button>
+
+</div>
+
+<script>
+
+function verifyLogin(){
+
+let user=
+document.getElementById("username").value;
+
+let pass=
+document.getElementById("password").value;
+
+if(
+user==="kpz_owner"
+&&
+pass==="K@vin_Projectz_2026"
+){
+
+document
+.getElementById("projectFields")
+.style.display="block";
+
+document
+.getElementById("loginBtn")
+.style.display="none";
+
+}
+else{
+
+alert("Wrong Username or Password");
+
+}
+
+}
+
+function uploadProject(){
+
+let list=
+JSON.parse(
+localStorage.getItem("kpz")
+|| "[]"
+);
+
+list.push({
+
+name:
+document.getElementById("projectName").value,
+
+comp:
+document.getElementById("components").value,
+
+code:
+document.getElementById("code").value
+
+});
+
+localStorage.setItem(
+"kpz",
+JSON.stringify(list)
+);
+
+alert("Project Uploaded Successfully!");
+
+window.close();
+
+}
+
+<\/script>
+
+</body>
+
+</html>
+
+`);
+
+}
+
+/* =========================
+   LOAD PROJECTS
+========================= */
+
+function loadProjects(){
+
+let list=
+JSON.parse(
+localStorage.getItem("kpz")
+|| "[]"
+);
+
+container.innerHTML="";
+
+list.forEach((p,i)=>{
+
+container.innerHTML += `
+
+<div class="card">
+
+<h2>${p.name}</h2>
+
+<p>
+<b>Components:</b><br>
+${p.comp.replace(/\\n/g,"<br>")}
+</p>
+
+<div class="card-buttons">
+
+<button class="btn"
+onclick="openProject(${i})">
+OPEN
+</button>
+
+<button class="btn"
+onclick="editProject(${i})">
+EDIT
+</button>
+
+<button class="btn"
+onclick="deleteProject(${i})">
+DELETE
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+/* =========================
+   OPEN PROJECT
+========================= */
+
+function openProject(i){
+
+let p=
+JSON.parse(
+localStorage.getItem("kpz")
+)[i];
+
+let win=
+window.open("");
+
+win.document.write(`
+
+<html>
+
+<head>
+
+<title>${p.name}</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+background:black;
+color:white;
+font-family:Poppins;
+padding:40px;
+}
+
+.box{
+background:#111;
+padding:35px;
+border-radius:30px;
+}
+
+h1{
+font-size:50px;
+
+background:
+linear-gradient(
+45deg,
+#ff0000,
+#b026ff
+);
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+h2{
+margin-top:30px;
+margin-bottom:15px;
+color:#ff5555;
+}
+
+#copyBtn{
+margin-bottom:15px;
+
+padding:12px 18px;
+
+border:none;
+border-radius:16px;
+
+background:
+linear-gradient(
+45deg,
+#ff0000,
+#b026ff
+);
+
+color:white;
+
+font-weight:600;
+
+cursor:pointer;
+}
+
+pre{
+background:#050505;
+padding:25px;
+border-radius:20px;
+overflow:auto;
+white-space:pre-wrap;
+line-height:1.7;
+font-size:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>${p.name}</h1>
+
+<h2>Components</h2>
+
+<div>
+${p.comp.replace(/\\n/g,"<br>")}
+</div>
+
+<h2>Code</h2>
+
+<button onclick="copyCode()" id="copyBtn">
+COPY CODE
+</button>
+
+<pre id="codeBox">${p.code}</pre>
+
+</div>
+
+<script>
+
+function copyCode(){
+
+let code =
+document.getElementById("codeBox").innerText;
+
+navigator.clipboard.writeText(code);
+
+document.getElementById("copyBtn").innerText =
+"COPIED!";
+
+setTimeout(()=>{
+
+document.getElementById("copyBtn").innerText =
+"COPY CODE";
+
+},2000);
+
+}
+
+<\/script>
+
+</body>
+
+</html>
+
+`);
+
+}
+
+/* =========================
+   DELETE
+========================= */
+
+function deleteProject(i){
+
+if(confirm("Delete this project?")){
+
+let list=
+JSON.parse(
+localStorage.getItem("kpz")
+);
+
+list.splice(i,1);
+
+localStorage.setItem(
+"kpz",
+JSON.stringify(list)
+);
+
+loadProjects();
+
+}
+
+}
+
+/* =========================
+   EDIT
+========================= */
+
+function editProject(i){
+
+let list=
+JSON.parse(
+localStorage.getItem("kpz")
+);
+
+let p=list[i];
+
+let newName=
+prompt(
+"Edit Project Name",
+p.name
+);
+
+let newComp=
+prompt(
+"Edit Components",
+p.comp
+);
+
+let newCode=
+prompt(
+"Edit Code",
+p.code
+);
+
+if(newName!==null)
+p.name=newName;
+
+if(newComp!==null)
+p.comp=newComp;
+
+if(newCode!==null)
+p.code=newCode;
+
+localStorage.setItem(
+"kpz",
+JSON.stringify(list)
+);
+
+loadProjects();
+
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+function searchProjects(){
+
+let input=
+search.value.toLowerCase();
+
+let cards=
+document.getElementsByClassName("card");
+
+for(let i=0;i<cards.length;i++){
+
+cards[i].style.display=
+
+cards[i]
+.innerText
+.toLowerCase()
+.includes(input)
+
+? ""
+
+: "none";
+
+}
+
+}
+
+/* =========================
+   INIT
+========================= */
+
+loadProjects();
+
+</script>
+
+</body>
+
+</html>
